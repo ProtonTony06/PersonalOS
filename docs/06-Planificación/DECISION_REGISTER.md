@@ -146,3 +146,34 @@ Los siguientes puntos aparecen en auditorías o resúmenes de conversaciones ant
 Cada nueva decisión deberá registrarse después de su aprobación explícita. Cuando se revise una decisión existente, se actualizará su estado y se dejará constancia del motivo y de la referencia que respalda el cambio.
 
 Este registro es una primera consolidación de la evidencia disponible. Los elementos marcados como `NEEDS_VERIFICATION` no deben utilizarse como decisiones cerradas hasta completar esa verificación.
+
+## 7. Orden de trabajo acordado para la planificación
+
+> Este apartado registra el orden de trabajo acordado para las próximas sesiones. No constituye por sí mismo una decisión sobre la arquitectura técnica ni implica que los bloques estén ya diseñados o cerrados.
+
+El orden de planificación acordado es:
+
+1. **Arquitectura general de Personal OS:** definir capas, límites, responsabilidades y relaciones entre Core y servicios.
+2. **Core Architecture:** identificar los componentes del Core y delimitar sus responsabilidades.
+3. **Identity:** planificar identidades humanas y técnicas, autenticación, OIDC y SSO.
+4. **Access:** planificar autorización, roles, permisos, políticas y responsabilidades comunes frente a las específicas de cada servicio.
+5. **Arquitectura de comunicación:** abordar REST, Event Bus, CloudEvents y MCP teniendo en cuenta los contratos de identidad y autorización definidos en los bloques anteriores.
+6. **Datos y seguridad:** concretar propiedad y aislamiento de datos, controles de acceso, secretos, credenciales y auditoría.
+7. **Infraestructura y capacidades transversales:** concretar despliegue, Edge Gateway, observabilidad, backups y configuración.
+
+### Dependencia entre Identity, Access y comunicación
+
+Identity y Access se planificarán antes de cerrar la arquitectura de comunicación porque esta necesita apoyarse en decisiones previas sobre:
+
+- Identidad del usuario que inicia una petición y del servicio que la ejecuta.
+- Autenticación entre servicios.
+- Identidad del emisor de eventos y autorización de publicación/consumo.
+- Identidad utilizada por agentes y herramientas MCP, y permisos efectivos.
+
+No es necesario completar la implementación de Identity y Access para empezar a diseñar REST o Event Bus. Sí es necesario definir previamente sus principios y contratos fundamentales para que la arquitectura de comunicación los integre desde el inicio.
+
+### Punto de continuación para la próxima sesión
+
+Comenzar por el **bloque 1: Arquitectura general de Personal OS**, continuar con Core Architecture y, después, planificar Identity y Access antes de cerrar la arquitectura de comunicación.
+
+El proceso de trabajo seguirá siendo: analizar el contexto y las decisiones existentes, distinguir lo aprobado de lo pendiente, elaborar y debatir propuestas, obtener aprobación explícita y solo entonces actualizar el registro de decisiones y preparar la documentación técnica correspondiente.
