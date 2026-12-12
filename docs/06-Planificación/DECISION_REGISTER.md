@@ -35,7 +35,7 @@ El registro mantiene trazabilidad sobre las decisiones que condicionan el diseñ
 | `PERSONAL_OS_VISION.md` v0.2 | Visión | La visión general de Personal OS queda aprobada como ecosistema digital personal, privado y modular. | `APPROVED` | 2026-11-23 |
 | — | Arquitectura | Personal OS tendrá un Core compartido y servicios funcionales con responsabilidad sobre su lógica y sus datos. | `APPROVED` | Acuerdos de arquitectura; ampliar trazabilidad documental. |
 | — | Modularidad | La independencia funcional de un módulo no obliga a desplegarlo como microservicio independiente. No se forzará una arquitectura de microservicios por módulo. | `APPROVED` | Acuerdo arquitectónico recuperado. |
-| — | Experiencia | La experiencia web se organizará como una aplicación Personal OS unificada; Android podrá disponer de una aplicación general y aplicaciones especializadas. | `APPROVED` | Acuerdo arquitectónico recuperado. |
+| — | Experiencia | La experiencia web se organizará como una única aplicación Personal OS, estructurada internamente por módulos; no se adopta el modelo de microfrontends como arquitectura inicial. Android podrá disponer de una aplicación general y aplicaciones especializadas. | `APPROVED` | Aprobación explícita del modelo A; 2026-12-12. |
 | — | Identidad visual | Se compartirá un Design System para mantener coherencia entre las interfaces. | `APPROVED` | Acuerdo arquitectónico recuperado. |
 | — | Datos | Los datos pertenecen al servicio responsable; los agentes no accederán directamente a las bases de datos de los servicios. | `APPROVED` | Acuerdo recogido en auditoría de conversaciones. |
 | — | Arquitectura general | Personal OS se organizará en cinco capas lógicas: Presentación, Entrada y perímetro, Core, Servicios funcionales e Infraestructura y persistencia. La separación no implica despliegues independientes por capa. | `APPROVED` | Aprobación explícita en conversación; 2026-12-12. |
@@ -112,6 +112,7 @@ Los siguientes puntos aparecen en auditorías o resúmenes de conversaciones ant
 | Área | Asunto | Estado | Qué falta decidir |
 |---|---|---|---|
 | Core | Límites exactos del Core, componentes y responsabilidades. | `PENDING` | Definir catálogo, límites y relación entre Core Services y módulos. |
+| Presentación | Límites internos de los módulos web, contratos de integración, distribución detallada de funcionalidades y tecnologías de implementación. | `PENDING` | Definir estos aspectos sin alterar el modelo aprobado de aplicación web única y modular. |
 | Arquitectura general | Responsabilidades y límites detallados de las cinco capas, dependencias permitidas y flujos entre ellas. | `PENDING` | Desarrollar el documento `docs/01-Arquitectura/ARQUITECTURA_GENERAL.md` y aprobar cada definición. |
 | Identity | Diseño detallado de Core Identity y del dominio Personal Identity. | `PENDING` | Completar planificación antes de redactar documentación definitiva de Personal Identity. |
 | Access | Modelo de roles, permisos, políticas y autorización por servicio. | `PENDING` | Definir responsabilidades comunes y específicas. |
