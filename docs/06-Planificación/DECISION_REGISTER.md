@@ -24,6 +24,7 @@ El registro mantiene trazabilidad sobre las decisiones que condicionan el diseñ
 - Una decisión no se considerará aprobada por el mero hecho de aparecer en una propuesta o en un resumen.
 - Las decisiones podrán ampliarse o sustituirse; cualquier cambio deberá conservar la trazabilidad y explicar qué se modifica.
 - Las fechas solo se indicarán cuando exista una referencia conocida. Una fecha de registro no implica por sí sola la fecha de aprobación.
+- Toda decisión aprobada durante la planificación deberá reflejarse en este registro y, cuando corresponda, en el documento de arquitectura o especificación afectado. Las propuestas y asuntos pendientes también deberán mantenerse identificados para facilitar la continuidad entre sesiones.
 
 ## 2. Decisiones aprobadas
 
@@ -37,6 +38,9 @@ El registro mantiene trazabilidad sobre las decisiones que condicionan el diseñ
 | — | Experiencia | La experiencia web se organizará como una aplicación Personal OS unificada; Android podrá disponer de una aplicación general y aplicaciones especializadas. | `APPROVED` | Acuerdo arquitectónico recuperado. |
 | — | Identidad visual | Se compartirá un Design System para mantener coherencia entre las interfaces. | `APPROVED` | Acuerdo arquitectónico recuperado. |
 | — | Datos | Los datos pertenecen al servicio responsable; los agentes no accederán directamente a las bases de datos de los servicios. | `APPROVED` | Acuerdo recogido en auditoría de conversaciones. |
+| — | Arquitectura general | Personal OS se organizará en cinco capas lógicas: Presentación, Entrada y perímetro, Core, Servicios funcionales e Infraestructura y persistencia. La separación no implica despliegues independientes por capa. | `APPROVED` | Aprobación explícita en conversación; 2026-12-12. |
+| — | Core | Las capacidades de Identity, Access, Configuration y Observability formarán parte del Core. Esta decisión fija su pertenencia conceptual, no su arquitectura interna ni su distribución de despliegue. | `APPROVED` | Acuerdo explícito confirmado en la planificación actual; 2026-12-12. |
+| — | Servicios | Calendar será el primer servicio funcional independiente que se desarrollará. | `APPROVED` | Confirmación explícita del usuario; 2026-12-12. |
 
 ### 2.2 Infraestructura, exposición y comunicación
 
@@ -108,6 +112,7 @@ Los siguientes puntos aparecen en auditorías o resúmenes de conversaciones ant
 | Área | Asunto | Estado | Qué falta decidir |
 |---|---|---|---|
 | Core | Límites exactos del Core, componentes y responsabilidades. | `PENDING` | Definir catálogo, límites y relación entre Core Services y módulos. |
+| Arquitectura general | Responsabilidades y límites detallados de las cinco capas, dependencias permitidas y flujos entre ellas. | `PENDING` | Desarrollar el documento `docs/01-Arquitectura/ARQUITECTURA_GENERAL.md` y aprobar cada definición. |
 | Identity | Diseño detallado de Core Identity y del dominio Personal Identity. | `PENDING` | Completar planificación antes de redactar documentación definitiva de Personal Identity. |
 | Access | Modelo de roles, permisos, políticas y autorización por servicio. | `PENDING` | Definir responsabilidades comunes y específicas. |
 | Event Bus | Tecnología del Event Bus: RabbitMQ frente a NATS JetStream. | `PENDING` | Comparar y seleccionar tecnología. No hay tecnología elegida en este registro. |
