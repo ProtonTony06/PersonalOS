@@ -38,7 +38,11 @@ El modelo de experiencia aprobado contempla:
 
 Se mantendrá un Design System compartido para proporcionar coherencia visual entre las interfaces.
 
-La decisión de centralizar la aplicación web no convierte los servicios funcionales en un monolito: cada servicio conserva su lógica de negocio y la responsabilidad sobre sus datos. La distribución detallada de funcionalidades, los límites internos de los módulos de presentación, sus contratos y las tecnologías de implementación siguen pendientes.
+La aplicación seguirá una arquitectura interna de **Shell central + módulos autónomos** (opción B). El Shell será responsable de la estructura y navegación global de Personal OS; cada módulo funcional podrá organizar de forma autónoma sus pantallas, rutas, estado de interfaz y comunicación con las APIs correspondientes. Todos los módulos compartirán la identidad visual, el sistema de navegación global y el Design System.
+
+Esta separación es organizativa y de código dentro de una única aplicación web: no implica aplicaciones web desplegadas por separado ni adopta microfrontends como arquitectura inicial. Tampoco convierte los servicios backend en un monolito: cada servicio conserva su lógica de negocio y la responsabilidad sobre sus datos.
+
+La definición detallada de los límites internos de cada módulo, sus contratos, las convenciones de integración y las tecnologías de implementación sigue pendiente.
 
 ### 3.2. Entrada y perímetro
 
@@ -125,7 +129,7 @@ Estos asuntos se resolverán durante el bloque de Arquitectura general y los blo
 | Organización lógica en cinco capas | APPROVED | 2026-12-12 |
 | Pertenencia de Identity, Access, Configuration y Observability al Core | APPROVED | Acuerdo previo; confirmado en la planificación actual |
 | Calendar como primer servicio funcional independiente | APPROVED | Acuerdo previo; confirmado en la planificación actual |
-| Aplicación web única y modular (modelo A), sin microfrontends como modelo inicial | APPROVED | 2026-12-12 |
+| Aplicación web única y modular, con Shell central y módulos autónomos (opción B), sin microfrontends como modelo inicial | APPROVED | 2026-12-12 |
 | Responsabilidades y límites detallados de las capas | PENDING | — |
 | Flujos y dependencias entre capas | PENDING | — |
 
