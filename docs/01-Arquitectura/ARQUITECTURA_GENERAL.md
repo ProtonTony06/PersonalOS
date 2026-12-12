@@ -32,13 +32,13 @@ Capa correspondiente a las interfaces mediante las que el usuario interactúa co
 
 El modelo de experiencia aprobado contempla:
 
-- Una aplicación web Personal OS unificada.
+- Una aplicación web Personal OS unificada, implementada como una única aplicación organizada internamente por módulos. Las interfaces de los distintos servicios se integrarán en esta aplicación, en lugar de desplegarse como frontends independientes integrados mediante microfrontends.
 - Una aplicación Android general, si resulta conveniente.
 - Aplicaciones Android especializadas para determinados servicios.
 
 Se mantendrá un Design System compartido para proporcionar coherencia visual entre las interfaces.
 
-La distribución exacta de funcionalidades entre clientes y las responsabilidades de esta capa están pendientes de definición.
+La decisión de centralizar la aplicación web no convierte los servicios funcionales en un monolito: cada servicio conserva su lógica de negocio y la responsabilidad sobre sus datos. La distribución detallada de funcionalidades, los límites internos de los módulos de presentación, sus contratos y las tecnologías de implementación siguen pendientes.
 
 ### 3.2. Entrada y perímetro
 
@@ -99,7 +99,7 @@ No se establece aquí ninguna tecnología adicional ni una topología de desplie
 
 - Personal OS tendrá un Core compartido y servicios funcionales responsables de su lógica y sus datos.
 - No se impondrá una arquitectura de microservicios por módulo.
-- La experiencia web será unificada, aunque los servicios mantengan independencia funcional.
+- La experiencia web será unificada mediante una única aplicación organizada por módulos, aunque los servicios mantengan independencia funcional.
 - Los datos pertenecen al servicio responsable.
 - Los agentes no accederán directamente a las bases de datos de los servicios.
 - La arquitectura se concretará progresivamente, aprobando las decisiones antes de incorporarlas como definitivas.
@@ -125,6 +125,7 @@ Estos asuntos se resolverán durante el bloque de Arquitectura general y los blo
 | Organización lógica en cinco capas | APPROVED | 2026-12-12 |
 | Pertenencia de Identity, Access, Configuration y Observability al Core | APPROVED | Acuerdo previo; confirmado en la planificación actual |
 | Calendar como primer servicio funcional independiente | APPROVED | Acuerdo previo; confirmado en la planificación actual |
+| Aplicación web única y modular (modelo A), sin microfrontends como modelo inicial | APPROVED | 2026-12-12 |
 | Responsabilidades y límites detallados de las capas | PENDING | — |
 | Flujos y dependencias entre capas | PENDING | — |
 
