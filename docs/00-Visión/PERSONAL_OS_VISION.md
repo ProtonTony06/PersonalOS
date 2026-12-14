@@ -123,56 +123,47 @@ La experiencia deberá ser personalizable, evitando imponer una única manera de
 
 El usuario mantendrá siempre la capacidad de consultar, modificar y gestionar directamente su información.
 
-## 4.2. Plataforma central
+## 4.2. Aplicaciones funcionales independientes
 
-La plataforma central será el punto de entrada al ecosistema.
+Cada aplicación funcional resolverá un ámbito concreto de la gestión personal y será responsable de su propio dominio, lógica de negocio, reglas y datos.
 
-Su función será proporcionar una visión general y facilitar el acceso a los diferentes componentes.
+Las aplicaciones podrán evolucionar de manera independiente y comunicarse mediante contratos definidos. Esta independencia funcional no obliga a implementar cada aplicación como un microservicio ni determina por sí sola su unidad de despliegue.
 
-Entre sus responsabilidades conceptuales se encuentran:
+Es necesario distinguir las aplicaciones funcionales de las interfaces cliente desde las que el usuario accede a ellas. Una misma aplicación funcional podrá ser utilizada desde la web, desde una aplicación móvil central o desde su aplicación móvil especializada.
 
-- Presentar información relevante de diferentes servicios.
-- Proporcionar navegación unificada.
-- Facilitar el acceso a las aplicaciones.
-- Ofrecer una experiencia de identidad compartida.
-- Servir como punto de acceso al asistente de inteligencia artificial.
-- Mostrar información general sobre el estado del ecosistema.
+## 4.3. Personal OS Web: una única interfaz modular
 
-La plataforma central no deberá absorber las responsabilidades funcionales de los servicios independientes.
+El acceso desde escritorio se realizará mediante una única aplicación web: **Personal OS Web**. No habrá una web separada para cada aplicación funcional.
 
-## 4.3. Servicios especializados e integración visual
+La web se organizará mediante:
 
-Cada servicio resolverá un ámbito concreto de la gestión personal.
+- **Un Shell central**, responsable de la estructura general, navegación global e identidad visual compartida.
+- **Módulos de presentación**, uno por aplicación funcional, responsables de sus propias pantallas, rutas, componentes y estado de interfaz.
+- **Un Design System compartido**, que mantendrá la coherencia visual y los patrones comunes.
 
-Desde el punto de vista técnico y funcional, los servicios serán independientes: tendrán su propia lógica, gestión de datos y ciclo de desarrollo.
+Los módulos de presentación serán autónomos en el ámbito de la interfaz, pero estarán integrados en una única experiencia web. No se adopta inicialmente una arquitectura de microfrontends ni una colección de webs independientes.
 
-Sin embargo, esta independencia no deberá trasladarse a una experiencia de usuario fragmentada.
+La capa de presentación no asumirá la lógica de negocio ni la propiedad de los datos de las aplicaciones funcionales. Consumirá las capacidades que estas expongan mediante APIs y contratos definidos.
 
-Todas las aplicaciones deberán formar parte de una misma identidad visual y proporcionar una experiencia coherente.
+## 4.4. Aplicaciones móviles: modelo central y especializado
 
-Esto implica trabajar hacia:
+La estrategia móvil para Android será distinta de la estrategia web y estará compuesta por dos niveles:
 
-- Un lenguaje visual compartido.
-- Componentes de interfaz reutilizables.
-- Patrones de interacción consistentes.
-- Navegación coherente entre aplicaciones.
-- Experiencias similares en funcionalidades comunes.
-- Una identidad visual reconocible en todo el ecosistema.
+- **Aplicación móvil central Personal OS:** ofrecerá una visión general del ecosistema y permitirá consultar información y realizar operaciones básicas o rápidas de las distintas aplicaciones funcionales.
+- **Aplicaciones móviles especializadas:** existirá una aplicación específica para cada dominio funcional (por ejemplo, Personal Calendar, Personal Finance, Personal Habits y Personal Projects), que proporcionará la experiencia completa y las funcionalidades especializadas de ese ámbito.
 
-El objetivo es que el usuario perciba las diferentes aplicaciones como partes de un mismo sistema, aunque internamente funcionen de manera independiente.
+La aplicación central facilitará el acceso y las operaciones cotidianas, pero no sustituirá a las aplicaciones especializadas ni asumirá la responsabilidad funcional de los dominios. Las operaciones se realizarán a través de las capacidades de la aplicación funcional correspondiente.
 
-La integración visual deberá facilitar la continuidad entre servicios sin comprometer su autonomía técnica.
+El alcance exacto de las operaciones básicas de la aplicación central y de las funcionalidades de cada aplicación especializada se concretará durante el diseño de producto y de los módulos.
 
-## 4.4. Una experiencia multidispositivo
+## 4.5. Coherencia multidispositivo
 
-Personal OS deberá proporcionar una experiencia coherente desde diferentes dispositivos.
+La experiencia no tiene por qué ser idéntica en todos los dispositivos, pero deberá mantener una lógica de funcionamiento común, identidad visual coherente y acceso a las mismas aplicaciones funcionales.
 
-Los dos entornos principales contemplados son:
+La estrategia de acceso queda diferenciada de la siguiente manera:
 
-- Escritorio, mediante aplicaciones web.
-- Android, mediante experiencias adaptadas a dispositivos móviles.
-
-La experiencia no tiene por qué ser idéntica en todos los dispositivos, pero sí deberá mantener una lógica de funcionamiento común.
+- **Escritorio:** una única Personal OS Web modular.
+- **Android:** una aplicación central Personal OS y aplicaciones móviles especializadas por dominio funcional.
 
 También se considera deseable que determinadas funcionalidades puedan utilizarse sin conexión, cuando las características del servicio lo permitan.
 
