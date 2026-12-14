@@ -55,48 +55,63 @@ Cada servicio tendrá su propia lógica, gestión de datos y ciclo de desarrollo
 
 La arquitectura de Personal OS se basa en varios componentes que trabajan conjuntamente.
 
-### 4.1. Servicios independientes
+### 4.1. Aplicaciones funcionales independientes
 
-Cada servicio será una aplicación independiente, responsable de su propia funcionalidad y de la gestión de sus datos.
+Personal OS estará compuesto por aplicaciones funcionales especializadas (por ejemplo, Calendar, Finance, Habits, Projects y Knowledge).
 
-La independencia permitirá desarrollar, mantener y desplegar cada componente de forma separada.
+Cada aplicación será responsable de su propio dominio, funcionalidad, lógica de negocio, reglas y datos. Deberá poder evolucionar sin generar dependencias innecesarias respecto a las demás aplicaciones.
 
-### 4.2. Plataforma central
+Esta independencia es funcional y arquitectónica: no obliga a que cada aplicación se implemente como un microservicio ni a que tenga un despliegue independiente. La distribución técnica y de despliegue se decidirá durante el diseño de la arquitectura.
 
-El ecosistema dispondrá de una plataforma central que actuará como punto de entrada para el usuario.
+Es importante distinguir estas aplicaciones funcionales de los clientes desde los que se utilizan (web y móvil). Una aplicación funcional puede disponer de más de una interfaz cliente.
 
-Esta plataforma proporcionará:
+### 4.2. Personal OS Web: una única web modular
 
-- Dashboard general.
-- Acceso a los diferentes servicios.
-- Navegación unificada.
-- Integración con la identidad compartida.
-- Información general del ecosistema.
+El acceso desde escritorio se realizará mediante una única aplicación web: **Personal OS Web**. No habrá una web independiente para cada aplicación funcional.
 
-La plataforma central no sustituirá la responsabilidad funcional de cada servicio.
+Personal OS Web tendrá una estructura modular formada por:
 
-### 4.3. Identidad compartida
+- **Shell central:** gestionará la estructura general, navegación global, identidad visual y elementos compartidos.
+- **Módulos de presentación:** cada aplicación funcional tendrá su propio módulo de interfaz, con sus pantallas, rutas, componentes, estado de interfaz e integración con las APIs correspondientes.
+- **Design System compartido:** proporcionará componentes, patrones y criterios visuales comunes.
 
-Se contempla un sistema de identidad común que permita autenticarse una sola vez y acceder a los diferentes servicios.
+Los módulos de presentación podrán evolucionar de forma autónoma en el ámbito de la interfaz, pero formarán parte de una experiencia web única y coherente. No se adopta una arquitectura de microfrontends ni webs independientes como planteamiento inicial.
+
+Los módulos de presentación no sustituyen ni contienen la responsabilidad de negocio de las aplicaciones funcionales. La interfaz consume las capacidades que estas exponen mediante sus contratos.
+
+### 4.3. Aplicaciones móviles: aplicación central y aplicaciones especializadas
+
+La estrategia móvil será diferente de la web. Android contará con:
+
+- **Aplicación móvil central Personal OS:** ofrecerá una visión general del ecosistema y permitirá consultar información y realizar operaciones básicas o rápidas de las distintas aplicaciones funcionales.
+- **Aplicaciones móviles especializadas:** habrá una aplicación específica para cada módulo o dominio funcional (por ejemplo, Personal Calendar, Personal Finance, Personal Habits y Personal Projects). Estas aplicaciones ofrecerán la experiencia completa y las funcionalidades especializadas de su ámbito.
+
+La aplicación central no reemplazará a las aplicaciones especializadas ni asumirá su lógica de negocio. Las operaciones que ofrezca se realizarán utilizando las capacidades de la aplicación funcional correspondiente.
+
+La lista exacta de operaciones básicas de la aplicación central y el alcance de cada aplicación móvil especializada se concretarán durante el diseño de producto y de cada módulo.
+
+### 4.4. Identidad compartida
+
+Se contempla un sistema de identidad común que permita autenticarse una sola vez y acceder a las diferentes aplicaciones y clientes de Personal OS.
 
 La arquitectura contempla OpenID Connect (OIDC) como mecanismo de referencia para la autenticación compartida.
 
-Cada servicio conservará sus propios mecanismos de autorización y control de acceso según sus necesidades.
+Cada aplicación funcional conservará sus propios mecanismos de autorización y control de acceso según sus necesidades, coordinados con las capacidades comunes de Personal OS.
 
-### 4.4. Comunicación e integración
+### 4.5. Comunicación e integración
 
-Los servicios podrán comunicarse mediante interfaces y APIs definidas.
+Las aplicaciones funcionales podrán comunicarse mediante interfaces y APIs definidas.
 
-El objetivo es evitar dependencias innecesarias y permitir integraciones controladas entre componentes.
+Los diferentes clientes (web y móviles) consumirán las capacidades de las aplicaciones funcionales mediante contratos definidos, evitando duplicar o trasladar la lógica de negocio a las interfaces.
 
-La forma definitiva de comunicación y los contratos entre servicios se definirán durante el diseño de la arquitectura.
+El objetivo es evitar dependencias innecesarias y permitir integraciones controladas entre componentes. La forma definitiva de comunicación y los contratos entre aplicaciones se definirán durante el diseño de la arquitectura.
 
 ## 5. Acceso y dispositivos
 
 Personal OS estará diseñado principalmente para dos entornos:
 
-- **Escritorio:** interfaz web accesible desde navegadores modernos.
-- **Android:** experiencia adaptada a dispositivos móviles.
+- **Escritorio:** una única Personal OS Web modular, con un Shell central y módulos de presentación para las distintas aplicaciones funcionales.
+- **Android:** una aplicación central Personal OS para información general y operaciones básicas, junto con aplicaciones móviles especializadas para cada dominio funcional.
 
 Se buscará mantener una experiencia coherente entre ambos entornos, adaptando la interfaz y las funcionalidades a las características de cada dispositivo.
 
