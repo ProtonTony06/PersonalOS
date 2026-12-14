@@ -33,8 +33,12 @@ Capa correspondiente a las interfaces mediante las que el usuario interactúa co
 El modelo de experiencia aprobado contempla:
 
 - Una aplicación web Personal OS unificada, implementada como una única aplicación organizada internamente por módulos. Las interfaces de los distintos servicios se integrarán en esta aplicación, en lugar de desplegarse como frontends independientes integrados mediante microfrontends.
-- Una aplicación Android general, si resulta conveniente.
-- Aplicaciones Android especializadas para determinados servicios.
+- Una aplicación Android central Personal OS, que ofrecerá una visión general del ecosistema y permitirá consultar información y realizar operaciones básicas o rápidas de las distintas aplicaciones funcionales.
+- Aplicaciones Android especializadas, una por dominio funcional, que ofrecerán la experiencia completa y las funcionalidades especializadas de su ámbito.
+
+La aplicación central no sustituirá a las aplicaciones especializadas ni asumirá su lógica de negocio. Las operaciones que ofrezca utilizarán las capacidades de la aplicación funcional correspondiente.
+
+El alcance concreto de las operaciones básicas de la aplicación central y de cada aplicación especializada sigue pendiente de definición.
 
 Se mantendrá un Design System compartido para proporcionar coherencia visual entre las interfaces.
 
